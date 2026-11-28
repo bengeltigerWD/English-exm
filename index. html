@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholars' English Subject Final 2026-27 (Set-A | B Unit) — Online Exam</title>
+<style>
+  :root {
+    --primary: #1a237e;
+    --secondary: #283593;
+    --accent: #ffb300;
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #212121;
+    --correct: #2e7d32;
+    --correct-bg: #e8f5e9;
+    --wrong: #c62828;
+    --wrong-bg: #ffebee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #fff;
+    padding: 18px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+  header h1 { margin: 0; font-size: 1.45rem; }
+  header p { margin: 4px 0 0; font-size: 0.92rem; opacity: 0.92; }
+  .stats-bar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .badge {
+    background: rgba(255,255,255,0.18);
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+  .badge-timer {
+    background: #d32f2f;
+    color: #fff;
+  }
+  .container {
+    max-width: 880px;
+    margin: 25px auto;
+    padding: 0 15px 60px;
+  }
+  /* Highlight Notice Box */
+  .highlight-notice {
+    background: #fff3cd;
+    border: 2px solid #ff9800;
+    border-left: 7px solid #e65100;
+    color: #4e2600;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 0.97rem;
+    line-height: 1.6;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.15);
+  }
+  .highlight-notice strong {
+    color: #bf360c;
+  }
+  /* Registration Card */
+  #reg-screen {
+    background: var(--card);
+    max-width: 560px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    border-top: 6px solid var(--primary);
+  }
+  #reg-screen h2 {
+    margin-top: 0;
+    color: var(--primary);
+    text-align: center;
+    font-size: 1.35rem;
+  }
+  .info-list {
+    background: #f8f9fa;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 0.93rem;
+    margin-bottom: 18px;
+    line-height: 1.7;
+    border-left: 4px solid var(--primary);
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus {
+    border-color: var(--primary);
+  }
+  .btn-main {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-main:hover:not(:disabled) { background: var(--secondary); }
+  .btn-main:disabled { opacity: 0.7; cursor: not-allowed; }
+  .btn-full { width: 100%; margin-top: 8px; }
+
+  /* Exam Screen */
+  #exam-screen { display: none; }
+  .candidate-banner {
+    background: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.95rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    border-left: 4px solid var(--primary);
+  }
+  .q-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    border-left: 5px solid var(--primary);
+    transition: border-color 0.2s;
+  }
+  .q-card.locked {
+    border-left-color: #1565c0;
+  }
+  .q-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .locked-tag {
+    display: none;
+    font-size: 0.78rem;
+    background: #e3f2fd;
+    color: #0d47a1;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-weight: 600;
+  }
+  .q-card.locked .locked-tag {
+    display: inline-block;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 650px) {
+    .options { grid-template-columns: 1fr; }
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 11px 15px;
+    border: 1.5px solid #d0d7de;
+    border-radius: 8px;
+    background: #fafafa;
+    cursor: pointer;
+    font-size: 0.96rem;
+    transition: all 0.2s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #eef2ff;
+    border-color: var(--primary);
+  }
+  .opt-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.85;
+  }
+  .opt-btn.selected {
+    background: #e3f2fd !important;
+    border-color: #1565c0 !important;
+    color: #0d47a1 !important;
+    font-weight: 700;
+    opacity: 1 !important;
+  }
+  .opt-btn.correct {
+    background: var(--correct-bg) !important;
+    border-color: var(--correct) !important;
+    color: var(--correct) !important;
+    font-weight: 700;
+    opacity: 1 !important;
+  }
+  .opt-btn.wrong {
+    background: var(--wrong-bg) !important;
+    border-color: var(--wrong) !important;
+    color: var(--wrong) !important;
+    font-weight: 700;
+    opacity: 1 !important;
+  }
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 16px;
+    background: #fffde7;
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    font-size: 0.93rem;
+    line-height: 1.55;
+    display: none;
+  }
+  .explanation strong { color: #1b5e20; }
+  .controls {
+    text-align: center;
+    margin-top: 30px;
+    padding: 22px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  #result-box {
+    display: none;
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-top: 6px solid var(--correct);
+  }
+  #result-box h2 { margin-top: 0; color: var(--primary); }
+  .status-msg {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .status-success { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+  .status-error { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>বিশ্ববিদ্যালয় ভর্তি কোচিং — Scholars'</h1>
+  <p>ENGLISH Subject Final 2026-27 | Set Code: A (For B Unit) | Total Marks: 100</p>
+  <div class="stats-bar" id="exam-stats" style="display:none;">
+    <span class="badge badge-timer" id="timer">সময় বাকি: 60:00</span>
+    <span class="badge" id="answered-count">উত্তর দিয়েছেন: 0 / 100</span>
+    <span class="badge" id="unanswered-count">বাকি আছে: 100</span>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Step 1: Candidate Info & Instructions -->
+  <div id="reg-screen">
+    <h2>অনলাইন মডেল টেস্ট — নির্দেশনা ও তথ্য</h2>
+
+    <div class="highlight-notice">
+      <strong>⚠️ জরুরি নির্দেশনা (অবশ্যই পড়ুন):</strong><br>
+      ১. <strong>পরীক্ষা দেওয়ার পর এই পেজেই সঠিক উত্তর ও প্রতিটি প্রশ্নের ব্যাখ্যা চলে আসবে। তাই পরীক্ষা সাবমিট করার পর কেউ পেজ থেকে বের হবেন না—অবশ্যই নিচে স্ক্রল করে সব প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেখে তারপর বের হবেন।</strong><br>
+      ২. প্রতিটি প্রশ্নের উত্তর <strong>মাত্র একবারই</strong> দাগানো যাবে। একবার কোনো অপশন সিলেক্ট (দাগালে) করলে তা লক হয়ে যাবে—দ্বিতীয়বার সেটি পরিবর্তন বা কেটে সঠিকটি দাগানোর কোনো সুযোগ নেই। তাই ভেবেচিন্তে উত্তর দিন।
+    </div>
+
+    <div class="info-list">
+      • মোট প্রশ্ন: <strong>১০০টি</strong> | পূর্ণমান: <strong>১০০</strong> | নির্ধারিত সময়: <strong>৬০ মিনিট</strong><br>
+      • প্রতিটি সঠিক উত্তরের জন্য <strong>+১.০০</strong> নম্বর যোগ হবে।<br>
+      • প্রতিটি ভুল উত্তরের জন্য <strong>-০.২৫</strong> নম্বর কাটা যাবে (উত্তর না দিলে কোনো নম্বর কাটা যাবে না)।
+    </div>
+
+    <form id="start-form" onsubmit="startExam(event)">
+      <div class="form-group">
+        <label for="student-name">পরীক্ষার্থীর পূর্ণ নাম *</label>
+        <input type="text" id="student-name" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+      </div>
+      <div class="form-group">
+        <label for="student-phone">মোবাইল নম্বর *</label>
+        <input type="tel" id="student-phone" placeholder="যেমন: 017XXXXXXXX" pattern="[0-9+\-\s]{10,15}" required>
+      </div>
+      <button type="submit" class="btn-main btn-full">নিয়মাবলি পড়েছি, পরীক্ষা শুরু করুন</button>
+    </form>
+  </div>
+
+  <!-- Step 2: Exam Questions -->
+  <div id="exam-screen">
+    <div class="highlight-notice">
+      <strong>মনে রাখবেন:</strong> প্রতিটি প্রশ্নে <strong>একবারই ক্লিক</strong> করা যাবে (পরিবর্তনের সুযোগ নেই)। পরীক্ষা শেষে <strong>Submit Exam</strong> বাটনে ক্লিক করার পর <strong>পেজ থেকে বের না হয়ে</strong> প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেখে নেবেন।
+    </div>
+
+    <div class="candidate-banner">
+      <div>👤 <strong>পরীক্ষার্থীর নাম:</strong> <span id="disp-name"></span></div>
+      <div>📱 <strong>মোবাইল নম্বর:</strong> <span id="disp-phone"></span></div>
+    </div>
+
+    <div id="result-box"></div>
+    <div id="quiz-container"></div>
+
+    <div class="controls">
+      <button type="button" class="btn-main" id="submit-btn" onclick="submitExam(false)">Submit Exam (পরীক্ষা জমা দিন)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const FORMSPREE_URL = "https://formspree.io/f/xqeazqkk";
+
+const questions = [
+  { q: "1. If Rudro wants anything, she need to ask only / _____", opts: ["A. only ask", "B. needs only to ask", "C. asking only", "D. to be asked only"], ans: 1, exp: "সঠিক উত্তর B। Subject 'she' (3rd person singular) হওয়ায় Present Indefinite Tense-এ মূল verb-এর সাথে 's' যুক্ত হয়ে 'needs' হবে এবং এরপর infinitive (to ask) বসবে।" },
+  { q: "2. She went back to work (to close) the door.", opts: ["A. closed", "B. was closing", "C. closing", "D. close"], ans: 2, exp: "সঠিক উত্তর C। একটি কাজ করার পাশাপাশি বা ঠিক পরপরই আরেকটি কাজ চলমান বোঝাতে Present Participle (verb + ing = closing) ব্যবহৃত হয়।" },
+  { q: "3. Choose the correct sentence.", opts: ["A. Abbas' the man who's giving us a ride.", "B. Abbas's' the man who's giving us a ride.", "C. Abbas's the man who's giving us a ride.", "D. Abbas' the man who giving us a ride."], ans: 2, exp: "সঠিক উত্তর C। এখানে 'Abbas's' অর্থ 'Abbas is' এবং 'who's' অর্থ 'who is'। Singular noun-এর শেষে 's' থাকলেও 'is'-এর সংক্ষিপ্ত রূপ হিসেবে ('s) বসে।" },
+  { q: "4. The first bridge _____ built _____ probably a wooden bridge.", opts: ["A. ever being, had", "B. that stands, is", "C. that was, was", "D. had fallen, was"], ans: 2, exp: "সঠিক উত্তর C। অতীতের ঘটনা হওয়ায় Relative Clause এবং Principal Clause উভয় অংশেই Past Indefinite Tense ('that was' এবং 'was') ব্যবহৃত হবে।" },
+  { q: "5. 'While taking part in English classes at Schol@rs, Jubayer gave many correct answers to vocabulary questions.' What type of sentence is it?", opts: ["A. Simple", "B. Complex", "C. Compound", "D. None"], ans: 0, exp: "সঠিক উত্তর A। বাক্যে একটিমাত্র Finite Verb ('gave') এবং একটিমাত্র Subject ('Jubayer') রয়েছে। 'While taking...' একটি participle phrase, তাই এটি Simple Sentence।" },
+  { q: "6. Choose the incorrect word or phrase: The electric furnace is used (A) extensively to produce the (B) high-grade steel is (C) required for the manufacture of steel always (D).", opts: ["A. is used", "B. to produce the", "C. is", "D. always"], ans: 2, exp: "সঠিক উত্তর C। একটি Simple বাক্যে দুটি finite verb ('is used' এবং 'is required') থাকতে পারে না। এখানে 'is' বাদ দিয়ে শুধু past participle 'required' বসবে।" },
+  { q: "7. Look before you leap. Here 'look' is-", opts: ["A. A subordinate clause", "B. the principal clause", "C. not a clause", "D. a verb"], ans: 1, exp: "সঠিক উত্তর B। Imperative sentence-এ Subject 'You' উহ্য থাকে। তাই 'Look' নিজেই একটি পূর্ণাঙ্গ Principal Clause এবং 'before you leap' হলো Subordinate Adverbial Clause।" },
+  { q: "8. In which sentence 'like' is used as a preposition?", opts: ["A. She responded in like manner.", "B. He laughs like his father does.", "C. He climbed the tree like a cat.", "D. We will not see his like again."], ans: 2, exp: "সঠিক উত্তর C। Noun/Pronoun ('a cat')-এর পূর্বে বসে বাক্যের অন্যান্য অংশের সাথে সম্পর্ক স্থাপন করায় এখানে 'like' একটি Preposition।" },
+  { q: "9. We have to reach the station _____ time for the train starts _____ time.", opts: ["A. on, in", "B. by, in", "C. in, on", "D. in, by"], ans: 2, exp: "সঠিক উত্তর C। 'In time' অর্থ নির্দিষ্ট সময়ের একটু আগে (যাতে ট্রেন মিস না হয়), আর 'on time' অর্থ ঠিক কাঁটায় কাঁটায় নির্ধারিত সময়ে।" },
+  { q: "10. Change the voice of the sentence 'His behaviour surprised me.'", opts: ["A. I was surprised by his behaviour.", "B. I was surprised to his behaviour.", "C. I was surprised with his behaviour.", "D. I was surprised at his behaviour."], ans: 3, exp: "সঠিক উত্তর D। 'Surprise' verb-টির Passive Voice-এ ব্যক্তি বা বস্তুর আচরণ বোঝাতে 'by'-এর পরিবর্তে appropriate preposition 'at' বসে।" },
+  { q: "11. The type of clothing people wear tells others a lot about _____.", opts: ["A. what they are", "B. who they are", "C. who are they", "D. they are"], ans: 1, exp: "সঠিক উত্তর B। Embedded question বা Noun clause-এ WH-word-এর পর সরাসরি Subject + Verb বসে ('who they are') এবং মানুষ সম্পর্কে পরিচয় বোঝাতে 'who' ব্যবহৃত হয়।" },
+  { q: "12. The number of students who _____ for admission to public universities _____ significantly over the last decade.", opts: ["A. apply, have increased", "B. applies, has increased", "C. applies, have increased", "D. apply, has increased"], ans: 3, exp: "সঠিক উত্তর D। Relative pronoun 'who'-এর antecedent 'students' (plural) হওয়ায় 'apply' হবে, কিন্তু মূল subject 'The number of...' singular হওয়ায় 'has increased' বসবে।" },
+  { q: "13. One of the most influential writers who _____ to English literature _____ Rabindranath Tagore.", opts: ["A. has contributed, was", "B. have contributed, is", "C. have contributed, was", "D. has contributed, is"], ans: 2, exp: "সঠিক উত্তর C। 'One of the + plural noun + who'-এর পর plural verb ('have contributed') বসে এবং রবীন্দ্রনাথ ঠাকুর প্রয়াত হওয়ায় মূল verb past tense ('was') হবে।" },
+  { q: "14. The teacher along with several students who _____ in the competition _____ to the award ceremony yesterday.", opts: ["A. had participated, invited", "B. have participated, was invited", "C. had participated, was invited", "D. have participated, invited"], ans: 2, exp: "সঠিক উত্তর C। অতীতের দুটি কাজের মধ্যে আগের কাজটি Past Perfect ('had participated') এবং 'along with'-এর আগের subject 'The teacher' অনুযায়ী passive verb 'was invited' হবে।" },
+  { q: "15. Those who work diligently throughout the year usually _____ better in the final examination.", opts: ["A. performs", "B. perform", "C. performed", "D. performing"], ans: 1, exp: "সঠিক উত্তর B। Subject 'Those' plural হওয়ায় এবং চিরন্তন বা অভ্যাসগত সত্য বোঝানোয় Present Indefinite Tense-এর plural verb 'perform' বসবে।" },
+  { q: "16. The only one of the candidates who _____ for the final round _____ always selected as the team leader.", opts: ["A. qualifies, is", "B. qualify, is", "C. has qualified, is", "D. have qualified, is"], ans: 0, exp: "সঠিক উত্তর A। 'The only one of the...' থাকলে relative pronoun 'who'-এর পর singular verb ('qualifies') বসে এবং মূল verb-ও singular ('is') হয়।" },
+  { q: "17. Neither the principal nor the teachers _____ the meeting.", opts: ["A. attends", "B. attended", "C. attend", "D. attending"], ans: 2, exp: "সঠিক উত্তর C। 'Neither...nor' দ্বারা দুটি subject যুক্ত হলে নিকটবর্তী subject ('the teachers' - plural) অনুযায়ী plural verb 'attend' বসে।" },
+  { q: "18. The quality of the books that _____ by this institution _____ considerably in recent years.", opts: ["A. is published, has deteriorated", "B. are published, have deteriorated", "C. are published, has deteriorated", "D. is published, have deteriorated"], ans: 2, exp: "সঠিক উত্তর C। 'that'-এর antecedent 'books' (plural) হওয়ায় 'are published', কিন্তু মূল subject 'The quality' (singular) হওয়ায় 'has deteriorated' হবে।" },
+  { q: "19. Every student who wish to achieve academic excellence need to develop critical thinking skills.", opts: ["A. Every student who wish to achieve academic excellence need", "B. Every students who wish to achieve academic excellence need", "C. Every student who wishes to achieve academic excellence need", "D. Every student who wishes to achieve academic excellence needs"], ans: 3, exp: "সঠিক উত্তর D। 'Every + singular noun' সর্বদা singular verb গ্রহণ করে। তাই 'who'-এর পর 'wishes' এবং মূল verb হিসেবে 'needs' বসবে।" },
+  { q: "20. Life is <u>what we make it</u>. The underlined clause is-", opts: ["A. Noun clause", "B. Adjective clause", "C. Adverb clause", "D. Noun phrase"], ans: 0, exp: "সঠিক উত্তর A। Linking verb ('is')-এর complement হিসেবে বসায় এটি একটি Noun Clause।" },
+  { q: "21. It's a mystery <u>where he works</u>. The underlined clause is a/an:", opts: ["A. Noun clause", "B. Adjective clause", "C. Adverbial clause", "D. Principal clause"], ans: 0, exp: "সঠিক উত্তর A। 'It' preparatory subject-এর apposition হিসেবে বসায় এবং 'কী রহস্য?' প্রশ্নের উত্তর দেওয়ায় এটি Noun Clause।" },
+  { q: "22. I know the boy <u>who will win</u>. The underlined clause is-", opts: ["A. noun clause", "B. adjective clause", "C. adverbial clause", "D. principal clause"], ans: 1, exp: "সঠিক উত্তর B। Noun ('the boy')-এর ঠিক পরে বসে তাকে modify করায় এটি Adjective (Relative) Clause।" },
+  { q: "23. I know the reason <u>why Mithila has done it</u>.", opts: ["A. noun clause", "B. adverbial clause", "C. adjective clause", "D. principal clause"], ans: 2, exp: "সঠিক উত্তর C। Antecedent Noun ('the reason')-কে নির্দেশ ও modify করায় এটি Adjective Clause।" },
+  { q: "24. I sent you <u>where you wanted to live</u>. The underlined part is a/an-", opts: ["A. noun clause", "B. adjective clause", "C. principal clause", "D. adverbial Clause"], ans: 3, exp: "সঠিক উত্তর D। Verb ('sent')-এর স্থান বা 'কোথায়' প্রশ্নের উত্তর দেওয়ায় এটি Adverbial Clause of Place।" },
+  { q: "25. If the authorities had _____ the opportunities, the situation _____ much worse.", opts: ["A. would not become", "B. would not have become", "C. would have not become", "D. had not become"], ans: 1, exp: "সঠিক উত্তর B। 3rd Conditional-এর নিয়মানুযায়ী If-clause-এ Past Perfect থাকলে main clause-এ 'would/could/might + have + V3' (would not have become) বসে।" },
+  { q: "26. Were I in your shoes, I _____ this question correctly.", opts: ["A. will answer", "B. would answer", "C. would have answered", "D. can answer"], ans: 1, exp: "সঠিক উত্তর B। 'Were I...' দ্বারা 2nd Conditional (অবাস্তব বর্তমান কল্পনা) বোঝানো হয়েছে, তাই main clause-এ 'would + V1' (would answer) বসবে।" },
+  { q: "27. The book <u>which you gave me</u> has been lost.", opts: ["A. Defining relative clause", "B. Non-defining relative clause", "C. adverbial clause", "D. Co-ordinate clause"], ans: 0, exp: "সঠিক উত্তর A। কমা (,) ছাড়া ব্যবহৃত হয়ে কোন নির্দিষ্ট বইটির কথা বলা হচ্ছে তা চিহ্নিত করায় এটি Defining Relative Clause।" },
+  { q: "28. No sooner had the committee announced its decision than several members _____ objections.", opts: ["A. begun to raise", "B. begun to rise", "C. began to raise", "D. began to rise"], ans: 2, exp: "সঠিক উত্তর C। 'No sooner had... than'-এর পর Past Indefinite Tense বসে এবং 'আপত্তি তোলা' অর্থে transitive verb 'raise' (began to raise) ব্যবহৃত হয়।" },
+  { q: "29. By the time the rescue team reaches the affected area tomorrow, many victims _____ without food for more than forty-eight hours and immediate assistance will have to be provided.", opts: ["A. will remain", "B. will have been remained", "C. will have been remaining", "D. will have remained"], ans: 3, exp: "সঠিক উত্তর D। 'By the time + Present Indefinite' থাকলে এবং ভবিষ্যতে একটি নির্দিষ্ট সময় ধরে কোনো অবস্থা চলমান বোঝালে Future Perfect Tense ('will have remained') বসে।" },
+  { q: "30. Choose the correct sentence:", opts: ["A. Can they tell you what time does movie start?", "B. Can they say you what time the movie starts?", "C. Can they tell you when time the movie starts?", "D. Can they tell you what time the movie starts?"], ans: 3, exp: "সঠিক উত্তর D। Embedded question-এ 'what time'-এর পর সরাসরি Assertive structure (Subject + Verb = 'the movie starts') বসে।" },
+  { q: "31. Find the correct use of 'although'-", opts: ["A. He likes music although he is always busy.", "B. We decided to return. Although, it was raining.", "C. Although he is young, he is very careful.", "D. My grandfather is over 70, he is although active."], ans: 2, exp: "সঠিক উত্তর C। 'Although' একটি subordinating conjunction যা দুটি বিপরীতধর্মী clause-কে যুক্ত করে এবং শুরুতে বসলে প্রথম clause-এর পর কমা বসে।" },
+  { q: "32. I will stay with you _____ there is a room free.", opts: ["A. as much as", "B. as many as", "C. as long as", "D. as important as"], ans: 2, exp: "সঠিক উত্তর C। 'যতক্ষণ পর্যন্ত' বা শর্ত অর্থে 'as long as' ব্যবহৃত হয়।" },
+  { q: "33. The referee blew the whistle to end the game _____ there were two minutes left.", opts: ["A. although", "B. therefore", "C. since", "D. however"], ans: 0, exp: "সঠিক উত্তর A। দুই মিনিট বাকি থাকা সত্ত্বেও বাঁশি বাজিয়েছেন—বিপরীতধর্মী অর্থ প্রকাশ করায় 'although' বসবে।" },
+  { q: "34. The lady _____ Sakib is sending a letter to is his cousin.", opts: ["A. who", "B. whom", "C. whoever", "D. whomever"], ans: 1, exp: "সঠিক উত্তর B। Preposition 'to'-এর object হিসেবে ব্যক্তির পরিবর্তে objective relative pronoun 'whom' বসে।" },
+  { q: "35. _____ his convincing argument, the project was not approved.", opts: ["A. Although", "B. However", "C. Despite", "D. In spite"], ans: 2, exp: "সঠিক উত্তর C। Noun phrase ('his convincing argument')-এর পূর্বে 'সত্ত্বেও' বোঝাতে preposition 'Despite' (অথবা In spite of) বসে।" },
+  { q: "36. While going to office, take your umbrella _____ it rains.", opts: ["A. if", "B. if not", "C. perhaps", "D. in case"], ans: 3, exp: "সঠিক উত্তর D। ভবিষ্যতে কোনো কিছু ঘটার সম্ভাবনা থেকে পূর্বসতর্কতা নেওয়া বোঝাতে 'in case' ব্যবহৃত হয়।" },
+  { q: "37. _____ Bangladesh has many new growth sectors, foreign investors are coming here in great numbers.", opts: ["A. Why", "B. As a result", "C. On account of", "D. Because"], ans: 3, exp: "সঠিক উত্তর D। পূর্ণাঙ্গ একটি clause-এর পূর্বে কারণ নির্দেশ করতে subordinating conjunction 'Because' বসে।" },
+  { q: "38. I will not go _____ I am invited.", opts: ["A. because", "B. lest", "C. unless", "D. otherwise"], ans: 2, exp: "সঠিক উত্তর C। 'যদি না' (if not) অর্থে শর্ত প্রকাশ করতে 'unless' বসে।" },
+  { q: "39. Show your ticket, _____ you will not be allowed to enter.", opts: ["A. unless", "B. lest", "C. otherwise", "D. till"], ans: 2, exp: "সঠিক উত্তর C। 'নতুবা / অন্যথায়' অর্থ প্রকাশ করতে 'otherwise' ব্যবহৃত হয়।" },
+  { q: "40. We are studying in a room _____ window is very big.", opts: ["A. which", "B. that", "C. whose", "D. A+B"], ans: 2, exp: "সঠিক উত্তর C। বস্তু বা স্থানের ক্ষেত্রেও মালিকানা বা অংশ ('রুমটির জানালা') বোঝাতে possessive relative pronoun 'whose' ব্যবহৃত হতে পারে।" },
+  { q: "41. Although his dress is _____, in all other ways he seems to be a perfectly normal man.", opts: ["A. ordinary", "B. mellifluous", "C. eccentric", "D. smart"], ans: 2, exp: "সঠিক উত্তর C। 'Although' থাকায় 'normal'-এর বিপরীত অর্থবোধক শব্দ 'eccentric' (অদ্ভুত বা খামখেয়ালি) বসবে।" },
+  { q: "42. After _____ threatened by the miscreants, he filed a case with the police.", opts: ["A. being", "B. having being", "C. been", "D. having been"], ans: 0, exp: "সঠিক উত্তর A। Preposition 'After'-এর পর Passive Gerund হিসেবে 'being + V3' (being threatened) বসে।" },
+  { q: "43. Give her a telephone number to ring _____ she gets lost.", opts: ["A. unless", "B. whether", "C. perhaps", "D. in case"], ans: 3, exp: "সঠিক উত্তর D। 'পাছে সে হারিয়ে যায়' এই সতর্কতা বোঝাতে 'in case' ব্যবহৃত হয়।" },
+  { q: "44. _____ toward shore, its shape is changed by its collision with the shallow sea bottom.", opts: ["A. During a wave rolls", "B. As a wave rolls", "C. A wave rolls", "D. A wave's rolling"], ans: 1, exp: "সঠিক উত্তর B। একটি চলমান ক্রিয়ার সাথে সাথে অন্য ক্রিয়া ঘটা বোঝাতে conjunction 'As + Subject + Verb' (As a wave rolls) বসে।" },
+  { q: "45. Rajshahi Silk is still highly prized _____ similar artificial fabrics.", opts: ["A. although is available", "B. despite there are available", "C. in spite of the availability of", "D. even though an availability"], ans: 2, exp: "সঠিক উত্তর C। Prepositional phrase 'in spite of'-এর পর Noun Phrase ('the availability of...') বসে।" },
+  { q: "46. Do you know when _____?", opts: ["A. DU was founded", "B. was DU founded", "C. had DU been founded", "D. DU founded"], ans: 0, exp: "সঠিক উত্তর A। Embedded question হওয়ায় 'when'-এর পর Subject + Passive Verb ('DU was founded') বসবে।" },
+  { q: "47. Ayesha hopes to attend DU, _____.", opts: ["A. and she has not yet submitted her application form", "B. but her application form has been submitted", "C. yet she has submitted her application form", "D. though she has not yet submitted her application form"], ans: 3, exp: "সঠিক উত্তর D। ঢাকা বিশ্ববিদ্যালয়ে পড়ার আশা করলেও এখনো আবেদনপত্র জমা দেয়নি—এই বৈপরীত্য বোঝাতে 'though' যুক্ত clause-টি সঠিক।" },
+  { q: "48. Choose the Synonym: COVETOUS", opts: ["A. Abundance", "B. Bountiful", "C. Generous", "D. Avaricious"], ans: 3, exp: "সঠিক উত্তর D। 'Covetous' অর্থ লোভী, যার সঠিক সমার্থক শব্দ হলো 'Avaricious' (অর্থলোভী)।" },
+  { q: "49. Choose the Synonym: NONCHALANT", opts: ["A. Pessimistic", "B. Optimistic", "C. Passionate", "D. Indifferent"], ans: 3, exp: "সঠিক উত্তর D। 'Nonchalant' অর্থ উদাসীন বা নির্বিকার, যার সমার্থক শব্দ 'Indifferent'।" },
+  { q: "50. Choose the Antonym: MENDACITY", opts: ["A. Fidelity", "B. Follow", "C. Mind", "D. Impede"], ans: 0, exp: "সঠিক উত্তর A। 'Mendacity' অর্থ মিথ্যাচার বা অসততা, যার বিপরীত শব্দ 'Fidelity' (সততা বা বিশ্বস্ততা)।" },
+  { q: "51. Choose the Antonym: TRANQUILITY", opts: ["A. Lack of Sleep", "B. Lack of Calm", "C. Emptiness", "D. Renewal"], ans: 1, exp: "সঠিক উত্তর B। 'Tranquility' অর্থ প্রশান্তি বা স্থিরতা, যার বিপরীত অর্থ 'Lack of Calm' (অশান্তি)।" },
+  { q: "52. Spread a cloth _____ the table.", opts: ["A. with", "B. over", "C. above", "D. on"], ans: 1, exp: "সঠিক উত্তর B। কোনো কিছুর উপর সম্পূর্ণ ঢেকে বিছিয়ে দেওয়া বোঝাতে 'over' বসে।" },
+  { q: "53. I think you should try to stop obsessing _____ food.", opts: ["A. on", "B. of", "C. for", "D. about"], ans: 3, exp: "সঠিক উত্তর D। কোনো বিষয় নিয়ে অতিরিক্ত আচ্ছন্ন বা চিন্তিত থাকা বোঝাতে 'obsess about/over' বসে।" },
+  { q: "54. Choose the correctly spelt word:", opts: ["A. Adventitious", "B. Adventitous", "C. Adventitus", "D. Adventituous"], ans: 0, exp: "সঠিক উত্তর A। সঠিক বানানটি হলো A-d-v-e-n-t-i-t-i-o-u-s (আকস্মিক বা অপ্রত্যাশিত)।" },
+  { q: "55. _____ artifacts from the early Chinese dynasties, numerous archaeologists have explored the southern Silk Road.", opts: ["A. They were searching for", "B. It was a search for", "C. Searched for", "D. Searching for"], ans: 3, exp: "সঠিক উত্তর D। Main clause-এর subject ('numerous archaeologists') নিজেই খোঁজার কাজটি করছে, তাই শুরুতে Present Participle Phrase ('Searching for') বসবে।" },
+  { q: "56. _____ have been elected to the board of directors are friends of ours.", opts: ["A. When the shareholders", "B. That the shareholders", "C. The shareholders", "D. The shareholders who"], ans: 3, exp: "সঠিক উত্তর D। বাক্যে দুটি finite verb ('have been elected' ও 'are') থাকায় একটি Relative Pronoun ('who') প্রয়োজন।" },
+  { q: "57. Martha Graham, _____ of the pioneers of modern dance, did not begin dancing until she was 21.", opts: ["A. who, as one", "B. she was", "C. one", "D. was one"], ans: 2, exp: "সঠিক উত্তর C। দুটি কমার মাঝে Martha Graham-এর পরিচয় দিতে Noun in Apposition হিসেবে 'one of the pioneers...' বসবে।" },
+  { q: "58. The sulky, a horse-drawn carriage, _____ to have been invented in the early nineteenth century by an English physician.", opts: ["A. believed", "B. was believing", "C. is believed", "D. is believing"], ans: 2, exp: "সঠিক উত্তর C। গাড়িটি নিজে বিশ্বাস করে না বরং এটি বিশ্বাস করা হয়—তাই Passive form 'is believed' হবে।" },
+  { q: "59. Never in his life _____ feel unsure of himself and his purpose.", opts: ["A. did Thomas Edison", "B. do Thomas Edison", "C. was Thomas Edison", "D. does Thomas Edison"], ans: 0, exp: "সঠিক উত্তর A। বাক্যের শুরুতে Negative adverb ('Never') থাকলে Inversion হয় এবং মূল verb 'feel' (base form) ও অতীতের ঘটনা হওয়ায় 'did Thomas Edison' বসবে।" },
+  { q: "60. Choose the correct sentence:", opts: ["A. Can they tell you what time the movie starts?", "B. Can they say you what time the movie starts?", "C. Can they tell you when time the movie starts?", "D. Can they tell you what time does the movie start?"], ans: 0, exp: "সঠিক উত্তর A। Embedded question-এ WH-word-এর পর Auxiliary verb না বসে সরাসরি Subject + Verb ('the movie starts') বসে।" },
+  { q: "61. The smell of the food makes my mouth _____.", opts: ["A. be watered", "B. water", "C. watering", "D. to water"], ans: 1, exp: "সঠিক উত্তর B। Causative verb 'make'-এর পর object থাকলে verb-এর Base Form (bare infinitive = 'water') বসে।" },
+  { q: "62. The workers demanded that _____.", opts: ["A. high officials from the power plant would come and talk to them.", "B. high officials from the power plant would came and talked to them.", "C. high officials from the power plant come and talk to them", "D. high officials from the power plant had come and talked to them."], ans: 2, exp: "সঠিক উত্তর C। 'Demand that'-এর পর Subjunctive mood অনুযায়ী subject যা-ই হোক না কেন verb-এর Base Form ('come and talk') বসে।" },
+  { q: "63. Using a device called a cloud chamber, _____.", opts: ["A. experimental proof for the atomic theory was found by Robert Millikin", "B. Robert Millikin's experimental proof for the atomic theory was found", "C. there was experimental proof found for the atomic theory by Robert Millikin", "D. Robert Millikin found experimental proof for the atomic theory"], ans: 3, exp: "সঠিক উত্তর D। Dangling modifier এড়াতে 'Using a device...' অংশটির ঠিক পরেই যিনি ডিভাইসটি ব্যবহার করেছেন ('Robert Millikin') তাকে subject হিসেবে বসাতে হবে।" },
+  { q: "64. He put his hand _____ the pocket and took out some coins.", opts: ["A. in", "B. into", "C. at", "D. of"], ans: 1, exp: "সঠিক উত্তর B। বাইরে থেকে ভেতরের দিকে গতিশীলতা বোঝাতে 'into' ব্যবহৃত হয়।" },
+  { q: "65. The thieves broke the window and climbed _____ it.", opts: ["A. across", "B. over", "C. through", "D. up"], ans: 2, exp: "সঠিক উত্তর C। কোনো কিছুর ভেতর দিয়ে বা ফাঁক গলে প্রবেশ করা বোঝাতে 'through' বসে।" },
+  { q: "66. What is the verb form of 'Number'?", opts: ["A. Numerable", "B. Enumerate", "C. Number", "D. B+C"], ans: 3, exp: "সঠিক উত্তর D। 'Number' নিজেই একটি verb (গণনা করা) এবং 'Enumerate'-ও এর verb form।" },
+  { q: "67. Which of the following spellings is correct?", opts: ["A. concensus", "B. consensus", "C. consencus", "D. consenssus"], ans: 1, exp: "সঠিক উত্তর B। সঠিক বানানটি হলো c-o-n-s-e-n-s-u-s (ঐকমত্য)।" },
+  { q: "68. What is the synonym of the word 'Nascent'?", opts: ["A. Initial", "B. Unpleasant", "C. Latest", "D. Crude"], ans: 0, exp: "সঠিক উত্তর A। 'Nascent' অর্থ সদ্যোজাত বা প্রাথমিক অবস্থার, যার সমার্থক শব্দ 'Initial'।" },
+  { q: "69. What is the antonym of the word 'Malodorous'?", opts: ["A. acrid", "B. pungent", "C. fragrant", "D. Delicious"], ans: 2, exp: "সঠিক উত্তর C। 'Malodorous' অর্থ দুর্গন্ধযুক্ত, যার বিপরীত শব্দ 'Fragrant' (সুগন্ধযুক্ত)।" },
+  { q: "70. Choose the right sentence:", opts: ["A. I have bought three seven pages book", "B. I had bought three seven pages book", "C. I had bought two five page books", "D. I have bought three seven page's books"], ans: 2, exp: "সঠিক উত্তর C। Hyphenated compound adjective ('five-page') সর্বদা singular হয়, তবে এর পরের মূল noun ('books') plural হবে।" },
+  { q: "71. It is none but he whom I know can handle the situation efficiently.", opts: ["A. none but he who I know can handle the situation efficiently.", "B. no one but he who I know can handle the situation efficiently.", "C. no one but him whom I know can handle the situation efficiently.", "D. no one but he whom I know can handle the situation efficiently."], ans: 0, exp: "সঠিক উত্তর A। 'I know' একটি parenthetical clause; 'can handle' verb-টির subject হিসেবে 'who' এবং 'It is'-এর complement হিসেবে subjective pronoun 'he' বসবে।" },
+  { q: "72. He is a famous scientist about _____ many books have been written.", opts: ["A. whom", "B. whose", "C. who", "D. where"], ans: 0, exp: "সঠিক উত্তর A। Preposition ('about')-এর ঠিক পরে ব্যক্তির ক্ষেত্রে objective relative pronoun 'whom' বসে।" },
+  { q: "73. Which sentence is a correct sentence?", opts: ["A. Not looking where he was going, a car hit him", "B. Not looking where he was going, a car had hit him", "C. Not looking where he was going, he was hitted by a car", "D. Not looking where he was going, he was hit by a car"], ans: 3, exp: "সঠিক উত্তর D। Modifier নিয়মানুযায়ী কমা-র পর 'he' বসবে এবং 'hit'-এর past participle ফর্ম 'hit' (hitted নয়)।" },
+  { q: "74. According to estimates by some botanists, there are _____ of plants.", opts: ["A. seven thousand type", "B. seven thousand types", "C. type of seven thousand", "D. types seven thousand"], ans: 1, exp: "সঠিক উত্তর B। 'seven thousand' plural সংখ্যা নির্দেশ করায় এর পরের noun 'types' plural হবে।" },
+  { q: "75. Choose the correct sentence.", opts: ["A. Less people get American visas nowadays.", "B. Less people get American visas nowadays.", "C. Few people get American visas nowadays.", "D. Fewer people get American visas nowadays."], ans: 3, exp: "সঠিক উত্তর D। 'People' countable noun হওয়ায় তুলনামূলক অর্থে 'less'-এর পরিবর্তে 'fewer' বসে।" },
+  { q: "76. Choose the correct one-", opts: ["A. The teacher makes the students to understand his lecture.", "B. The teacher made the students understand his lecture.", "C. The teacher make the students understand his lecture.", "D. The teacher makes the students understand to his lecture."], ans: 1, exp: "সঠিক উত্তর B। Causative verb 'make'-এর পর ব্যক্তিবাচক object থাকলে verb-এর base form ('understand') বসে এবং 'to' বসে না।" },
+  { q: "77. Everyone should do _____ duty.", opts: ["A. his", "B. her", "C. their", "D. A+B"], ans: 3, exp: "সঠিক উত্তর D। প্রথাগত গ্রামার অনুযায়ী Indefinite pronoun 'Everyone'-এর possessive adjective হিসেবে singular 'his' বা 'her' (A+B) ব্যবহৃত হয়।" },
+  { q: "78. Identify the sentence with the correct modifier.", opts: ["A. Walking through the forest, the birds chirped loudly.", "B. Walking through the forest, we heard the birds chirping loudly.", "C. While walking through the forest, the sound of birds was loud.", "D. Walking through the forest, loud chirping of birds was heard."], ans: 1, exp: "সঠিক উত্তর B। বনের মধ্য দিয়ে হাঁটার কাজটি 'we' করছে, তাই কমা-র পর subject 'we' বসানোই ব্যাকরণগতভাবে সঠিক।" },
+  { q: "79. Identify the correct sentence:-", opts: ["A. He is working hard to stand fast.", "B. He is working harder to stand first.", "C. He was working hard to stood first.", "D. He is working hard to stand first."], ans: 3, exp: "সঠিক উত্তর D। 'প্রথম হওয়া' অর্থে 'stand first' (fast নয়) এবং 'to'-এর পর base form 'stand' বসে।" },
+  { q: "80. Choose the appropriate alternative:", opts: ["A. I have already read twice this book.", "B. I have already read this book twice.", "C. I have read twice this book already.", "D. Twice I have already read this book."], ans: 1, exp: "সঠিক উত্তর B। 'Already' auxiliary ও মূল verb-এর মাঝে বসে এবং adverb of frequency ('twice') বাক্যের শেষে বসে।" },
+  { q: "81. SCALPEL : SURGEON ::", opts: ["A. Canvas : Painter", "B. Gavel : Judge", "C. Stethoscope : Patient", "D. Blueprint : Architect"], ans: 1, exp: "সঠিক উত্তর B। Scalpel (ছুরি) হলো Surgeon-এর প্রধান কাজের যন্ত্র; তেমনি Gavel (হাতুড়ি) হলো Judge-এর (বিচারক) প্রধান যন্ত্র।" },
+  { q: "82. What primarily prompted the King to issue the royal command, 'Educate the bird!'?", opts: ["A. The bird's inability to recite religious scriptures in court.", "B. The economic loss suffered by royal market fruiterers due to the bird eating forest fruit.", "C. Complaints from the court scholars about the bird's disorderly behavior.", "D. The bird's refusal to stay inside its straw-and-twig nest."], ans: 1, exp: "সঠিক উত্তর B। রবীন্দ্রনাথ ঠাকুরের 'তোতাকাহিনী' (The Parrot's Training) গল্পে পাখিটি বনের ফল খেয়ে রাজহাটের ফলের বাজারে লোকসান ঘটাচ্ছিল বলে রাজা তাকে শিক্ষিত করার আদেশ দেন।" },
+  { q: "83. Who remarked that the birds in the kingdom were not only 'stupid' but also 'ungrateful' and what provoked this comment?", opts: ["A. The royal scholars, after the King questioned the cost of the gilded cage", "B. The King's brothers-in-law, after the bird tried to bite through the cage wires", "C. The goldsmith, after receiving a bagful of money for his work", "D. The royal nephew, after the bird stopped singing completely"], ans: 1, exp: "সঠিক উত্তর B। পাখিটি সোনার খাঁচার শলাকা ঠোঁট দিয়ে কাটার চেষ্টা করলে রাজার ভাগিনারা/সম্বন্ধীরা (brothers-in-law) মন্তব্য করে যে রাজ্যের পাখিগুলো শুধু মূর্খ নয়, অকৃতজ্ঞও বটে।" },
+  { q: "84. Decade means:-", opts: ["A. Hundred", "B. Ten", "C. Twelve", "D. Thousand"], ans: 1, exp: "সঠিক উত্তর B। 'Decade' অর্থ দশক বা ১০ বছরের সময়কাল (Ten)।" },
+  { q: "85. Antonym of Autocracy is-", opts: ["A. Aristocracy", "B. Monarchy", "C. democracy", "D. plutocracy"], ans: 2, exp: "সঠিক উত্তর C। 'Autocracy' অর্থ স্বৈরতন্ত্র, যার বিপরীত শব্দ 'Democracy' (গণতন্ত্র)।" },
+  { q: "86. In England, it usually _____ heavily all year long but this year, the sun _____ most of the days.", opts: ["A. isn't raining / shines", "B. rain / isn't shining", "C. rains / is shining", "D. doesn't rain / shine"], ans: 2, exp: "সঠিক উত্তর C। 'Usually' থাকায় প্রথম অংশে Present Indefinite ('rains') এবং 'this year' সাময়িক পরিবর্তন বোঝানোয় দ্বিতীয় অংশে Present Continuous ('is shining') হবে।" },
+  { q: "87. 'You look terrific in that dress!' The word 'terrific' in the above sentence means-", opts: ["A. Excellent", "B. funny", "C. very ugly", "D. horrible"], ans: 0, exp: "সঠিক উত্তর A। ইতিবাচক প্রশংসা অর্থে 'terrific' শব্দটির অর্থ চমৎকার বা অসাধারণ ('Excellent')।" },
+  { q: "88. Voracious means-", opts: ["A. of high reputation, outstanding", "B. completely filled or supplied with", "C. choosing at random without careful selection", "D. desiring or consuming great quantities"], ans: 3, exp: "সঠিক উত্তর D। 'Voracious' অর্থ অতিভোজী বা প্রবল তৃষ্ণার্ত/লোভী (desiring or consuming great quantities)।" },
+  { q: "89. Change the voice into passive:- 'The bicycle needs oiling'", opts: ["A. The bicycle needs being oiled", "B. The bicycle needs to be oiled.", "C. The bicycle need to be oiled.", "D. The bicycle needs be oiled."], ans: 1, exp: "সঠিক উত্তর B। 'Need + gerund (V+ing)'-এর passive structure হলো 'need + to be + V3' ('needs to be oiled')।" },
+  { q: "90. In this particular job we have discovered that <u>to be diligent is more important than being bright</u>.", opts: ["A. to be diligent is more important than being bright.", "B. for one to be diligent is more important than being bright", "C. diligence is more important than brightness", "D. being diligent is more important than to be bright"], ans: 2, exp: "সঠিক উত্তর C। Parallelism ও সংক্ষিপ্ততার (conciseness) নিয়মানুযায়ী দুটি সমজাতীয় abstract noun ('diligence' এবং 'brightness') ব্যবহার করাই সবচেয়ে শুদ্ধ।" },
+  { q: "91. It is <u>best</u> analyzed in Samuelson. Here 'best' is-", opts: ["A. Noun", "B. Adjective", "C. Adverb", "D. Pronoun"], ans: 2, exp: "সঠিক উত্তর C। এখানে 'best' শব্দটি verb ('analyzed')-কে modify করায় এটি একটি Adverb।" },
+  { q: "92. The programme was broadcast <u>live</u>. Here 'live' is-", opts: ["A. Noun", "B. Adjective", "C. Adverb", "D. Verb"], ans: 2, exp: "সঠিক উত্তর C। প্রোগ্রামটি কীভাবে সম্প্রচারিত হয়েছিল ('broadcast') তা বোঝানোয় এখানে 'live' একটি Adverb।" },
+  { q: "93. The candidate did _____ and felt _____.", opts: ["A. so bad, badly", "B. badly, bad", "C. bad, badly", "D. worse, worst"], ans: 1, exp: "সঠিক উত্তর B। Action verb ('did')-এর পর Adverb ('badly') এবং Linking verb ('felt')-এর পর Adjective ('bad') বসে।" },
+  { q: "94. 'It is an open secret'- is an example of-", opts: ["A. Metaphor", "B. Oxymoron", "C. Paradox", "D. Irony"], ans: 1, exp: "সঠিক উত্তর B। পাশাপাশি দুটি বিপরীতধর্মী শব্দ ('open' এবং 'secret') বসে একটি বিশেষ অর্থ প্রকাশ করায় এটি Oxymoron।" },
+  { q: "95. 'I must be cruel to be kind'- is an example of-", opts: ["A. Hyperbole", "B. Oxymoron", "C. Paradox", "D. Irony"], ans: 2, exp: "সঠিক উত্তর C। আপাতদৃষ্টিতে স্ববিরোধী মনে হলেও গভীর সত্য প্রকাশ করে এমন পূর্ণাঙ্গ বাক্য বা উক্তিকে Paradox বলে।" },
+  { q: "96. The scouts were told <u>to take an overnight hike, pitch camp, prepare dinner, and that they should be in bed by 9 p.m.</u>", opts: ["A. to take an overnight hike, pitch camp, prepare dinner, and that they should be in bed by 9 p.m.", "B. to take an overnight hike, to pitch camp, to prepare dinner, and that they should be in bed by 9 p.m.", "C. to take an overnight hike, pitch camp, prepare dinner, and be in bed by 9 p.m.", "D. to take an overnight hike, pitching camp, preparing dinner and going to bed by 9 p.m."], ans: 2, exp: "সঠিক উত্তর C। Parallelism অনুযায়ী 'to'-এর পর সবগুলো verb-এর base form ('take..., pitch..., prepare..., and be...') বসবে।" },
+  { q: "97. <u>She not only was competent but also friendly</u> in nature.", opts: ["A. She not only was competent but also friendly", "B. Not only was she competent but friendly also", "C. She not only was competent but friendly also", "D. She was not only competent but also friendly"], ans: 3, exp: "সঠিক উত্তর D। 'Not only... but also' দুটি সমজাতীয় parts of speech (এখানে দুটি adjective: 'competent' ও 'friendly')-এর ঠিক আগে বসে।" },
+  { q: "98. They are engrossed in studies and _____.", opts: ["A. so do I", "B. so I am", "C. so am I", "D. I too am"], ans: 2, exp: "সঠিক উত্তর C। Affirmative agreement-এ প্রথম clause-এ 'are' (to be verb) থাকলে পরের অংশে 'so + auxiliary verb + subject' ('so am I') বসে।" },
+  { q: "99. Pioneer men and women suffered terrible hardships, and _____.", opts: ["A. also did the children", "B. also the children", "C. so do the children", "D. so did their children"], ans: 3, exp: "সঠিক উত্তর D। Past Indefinite Tense ('suffered')-এর ক্ষেত্রে Affirmative agreement হিসেবে 'so did + subject' ('so did their children') ব্যবহৃত হয়।" },
+  { q: "100. As the movie seemed _____, Tahsin eventually felt _____.", opts: ["A. bored, boring", "B. bore, bored", "C. boring, bored", "D. bored, bore"], ans: 2, exp: "সঠিক উত্তর C। বস্তু বা মুভির বৈশিষ্ট্য বোঝাতে Present Participle ('boring') এবং ব্যক্তির অনুভূতি বোঝাতে Past Participle ('bored') বসে।" }
+];
+
+let candidateName = "";
+let candidatePhone = "";
+let userAnswers = new Array(questions.length).fill(null);
+let examSubmitted = false;
+const TOTAL_DURATION_SEC = 60 * 60; // 60 minutes
+let endTimestamp = 0;
+let timerInterval = null;
+
+function startExam(e) {
+  e.preventDefault();
+  candidateName = document.getElementById('student-name').value.trim();
+  candidatePhone = document.getElementById('student-phone').value.trim();
+
+  if (!candidateName || !candidatePhone) {
+    alert("অনুগ্রহ করে আপনার নাম এবং মোবাইল নম্বর লিখুন।");
+    return;
+  }
+
+  document.getElementById('disp-name').textContent = candidateName;
+  document.getElementById('disp-phone').textContent = candidatePhone;
+
+  document.getElementById('reg-screen').style.display = 'none';
+  document.getElementById('exam-screen').style.display = 'block';
+  document.getElementById('exam-stats').style.display = 'flex';
+
+  renderQuiz();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  questions.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = `card-${idx}`;
+
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.innerHTML = `${item.q} <span class="locked-tag">✔ উত্তর লক করা হয়েছে</span>`;
+    card.appendChild(title);
+
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'options';
+
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'opt-btn';
+      btn.id = `opt-${idx}-${oIdx}`;
+      btn.textContent = optText;
+      btn.onclick = () => selectOption(idx, oIdx);
+      optsDiv.appendChild(btn);
+    });
+
+    card.appendChild(optsDiv);
+
+    const expDiv = document.createElement('div');
+    expDiv.className = 'explanation';
+    expDiv.id = `exp-${idx}`;
+    expDiv.innerHTML = `<strong>ব্যাখ্যা:</strong> ${item.exp}`;
+    card.appendChild(expDiv);
+
+    container.appendChild(card);
+  });
+}
+
+function selectOption(qIdx, oIdx) {
+  // Prevent any change if exam is submitted OR if this question has already been answered once
+  if (examSubmitted || userAnswers[qIdx] !== null) return;
+
+  userAnswers[qIdx] = oIdx;
+
+  // Lock all 4 options of this question permanently
+  for (let i = 0; i < 4; i++) {
+    const btn = document.getElementById(`opt-${qIdx}-${i}`);
+    btn.disabled = true;
+    if (i === oIdx) {
+      btn.classList.add('selected');
+    }
+  }
+  document.getElementById(`card-${qIdx}`).classList.add('locked');
+
+  const answered = userAnswers.filter(a => a !== null).length;
+  const unanswered = questions.length - answered;
+  document.getElementById('answered-count').textContent = `উত্তর দিয়েছেন: ${answered} / 100`;
+  document.getElementById('unanswered-count').textContent = `বাকি আছে: ${unanswered}`;
+}
+
+function startTimer() {
+  // Using real wall-clock timestamp so timer stays 100% accurate even if screen sleeps or tab switches
+  endTimestamp = Date.now() + TOTAL_DURATION_SEC * 1000;
+
+  function updateClock() {
+    if (examSubmitted) return;
+    const remainingMs = endTimestamp - Date.now();
+    const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000));
+
+    const mins = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+    const secs = String(remainingSec % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = `সময় বাকি: ${mins}:${secs}`;
+
+    if (remainingSec <= 0) {
+      clearInterval(timerInterval);
+      alert("৬০ মিনিট সময় শেষ! আপনার উত্তর স্বয়ংক্রিয়ভাবে জমা দেওয়া হচ্ছে।");
+      submitExam(true);
+    }
+  }
+
+  updateClock();
+  timerInterval = setInterval(updateClock, 500);
+}
+
+async function submitExam(autoSubmit = false) {
+  if (examSubmitted) return;
+
+  const answered = userAnswers.filter(a => a !== null).length;
+  const skippedPre = questions.length - answered;
+
+  if (!autoSubmit) {
+    const confirmMsg = `আপনি ১০০টির মধ্যে ${answered}টি প্রশ্নের উত্তর দিয়েছেন এবং ${skippedPre}টি দাগাননি।\nআপনি কি নিশ্চিতভাবে পরীক্ষা জমা দিতে চান?`;
+    if (!confirm(confirmMsg)) return;
+  }
+
+  examSubmitted = true;
+  clearInterval(timerInterval);
+
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn.disabled = true;
+  submitBtn.textContent = "ফলাফল জমা হচ্ছে, অপেক্ষা করুন...";
+
+  let correct = 0;
+  let wrong = 0;
+  let skipped = 0;
+  let wrongList = [];
+
+  questions.forEach((item, idx) => {
+    const ans = userAnswers[idx];
+    for (let i = 0; i < 4; i++) {
+      const b = document.getElementById(`opt-${idx}-${i}`);
+      b.disabled = true;
+      b.classList.remove('selected');
+    }
+
+    const correctBtn = document.getElementById(`opt-${idx}-${item.ans}`);
+    correctBtn.classList.add('correct');
+
+    if (ans === null) {
+      skipped++;
+    } else if (ans === item.ans) {
+      correct++;
+    } else {
+      wrong++;
+      document.getElementById(`opt-${idx}-${ans}`).classList.add('wrong');
+      wrongList.push(`Q${idx + 1}(দিয়েছেন:${['A','B','C','D'][ans]}, সঠিক:${['A','B','C','D'][item.ans]})`);
+    }
+
+    document.getElementById(`exp-${idx}`).style.display = 'block';
+  });
+
+  const finalScore = (correct - wrong * 0.25).toFixed(2);
+  const remainingSec = Math.max(0, Math.ceil((endTimestamp - Date.now()) / 1000));
+  const timeTakenSec = Math.min(TOTAL_DURATION_SEC, TOTAL_DURATION_SEC - remainingSec);
+  const timeTakenStr = `${Math.floor(timeTakenSec / 60)} মিনিট ${timeTakenSec % 60} সেকেন্ড`;
+
+  const resBox = document.getElementById('result-box');
+  resBox.style.display = 'block';
+  resBox.innerHTML = `
+    <h2>পরীক্ষার চূড়ান্ত ফলাফল (Set-A | B Unit)</h2>
+    <p><strong>পরীক্ষার্থী:</strong> ${candidateName} | <strong>মোবাইল:</strong> ${candidatePhone}</p>
+    <p style="font-size:1.35rem; color:#1a237e;"><strong>প্রাপ্ত নম্বর: ${finalScore} / 100</strong></p>
+    <p style="font-size:1.05rem;">
+      ✅ সঠিক হয়েছে: <strong style="color:#2e7d32;">${correct}টি</strong> &nbsp;|&nbsp;
+      ❌ ভুল হয়েছে: <strong style="color:#c62828;">${wrong}টি</strong> &nbsp;|&nbsp;
+      ⏭️ দাগাইনি: <strong>${skipped}টি</strong>
+    </p>
+    <p style="font-size:0.92rem; color:#555;">মোট সময় লেগেছে: ${timeTakenStr}</p>
+    <div id="submit-status" class="status-msg">সার্ভারে আপনার তথ্য ও ফলাফল পাঠানো হচ্ছে...</div>
+    <p style="margin-top:14px; color:#bf360c; font-weight:600;">👇 নিচে স্ক্রল করে প্রতিটি প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেখে নিন। পেজ থেকে এখনই বের হবেন না।</p>
+  `;
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Formspree submission using FormData (most reliable format for Formspree email notifications)
+  const formData = new FormData();
+  formData.append("_subject", `New Exam Result: ${candidateName} (${finalScore}/100)`);
+  formData.append("Exam_Title", "Scholars' English Subject Final 2026-27 (Set-A | B Unit)");
+  formData.append("Candidate_Name", candidateName);
+  formData.append("Mobile_Number", candidatePhone);
+  formData.append("Total_Score", `${finalScore} / 100`);
+  formData.append("Correct_Answers (সঠিক হয়েছে)", `${correct} টি`);
+  formData.append("Wrong_Answers (ভুল হয়েছে)", `${wrong} টি`);
+  formData.append("Unanswered (দাগাইনি)", `${skipped} টি`);
+  formData.append("Time_Taken", timeTakenStr);
+  formData.append("Summary_Message", `${candidateName} (${candidatePhone}) পরীক্ষা দিয়েছেন। মোট নম্বর: ${finalScore}/100 | সঠিক: ${correct}টি, ভুল: ${wrong}টি, দাগাইনি: ${skipped}টি। সময় লেগেছে: ${timeTakenStr}।`);
+  formData.append("Wrong_Questions_List", wrongList.length > 0 ? wrongList.join(", ") : "কোনো ভুল নেই");
+
+  try {
+    const response = await fetch(FORMSPREE_URL, {
+      method: "POST",
+      headers: {
+        "Accept": "application/json"
+      },
+      body: formData
+    });
+
+    const statusDiv = document.getElementById('submit-status');
+    if (response.ok) {
+      statusDiv.className = "status-msg status-success";
+      statusDiv.textContent = "✔ আপনার নাম, মোবাইল নম্বর এবং ফলাফল সফলভাবে কর্তৃপক্ষের কাছে পৌঁছেছে! নিচে সব প্রশ্নের উত্তর ও ব্যাখ্যা দেখুন।";
+      submitBtn.textContent = "ফলাফল সফলভাবে জমা হয়েছে ✔";
+    } else {
+      throw new Error("Formspree response not ok");
+    }
+  } catch (err) {
+    const statusDiv = document.getElementById('submit-status');
+    statusDiv.className = "status-msg status-error";
+    statusDiv.textContent = "⚠ নেটওয়ার্ক সমস্যার কারণে সার্ভারে তথ্য পাঠানো যায়নি, তবে নিচে আপনার সম্পূর্ণ উত্তরপত্র ও ব্যাখ্যা দেখে নিতে পারবেন।";
+    submitBtn.textContent = "জমা সম্পন্ন (অফলাইন)";
+  }
+}
+</script>
+</body>
+</html>
